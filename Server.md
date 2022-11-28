@@ -13,3 +13,23 @@ On each of the regular machines (**_last01e .. last12w_**) runs one-and-only-one
 On **_last0_** the server provides access to:
 * The environment and infrastructure sensors and controls
 * A central safety entity that decides whether conditions are suitable for **LAST** operations or not.
+
+# Starting up
+
+In the development phase we will manualy start the **API** server.
+
+Command:
+```bash
+ocs@last03e:~$ cd matlab/LAST/LAST_WebApi
+ocs@last03e:~/matlab/LAST/LAST_WebApi$ ./last-api-server &
+```
+Output:
+```
+AstroPack startup addpath count: 25
+AstroPack startup done: /home/ocs/matlab/AstroPack/matlab/startup/startup
+
+Starting parallel pool (parpool) using the 'local' profile ...
+Connected to the parallel pool (number of workers: 12).
+SNIS:Webserver Available on http://0.0.0.0:5000/
+```
+It may take a while if the MATLAB parpool need to be started, but as soon as the server declares it is available, we can access the **API**.

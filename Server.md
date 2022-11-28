@@ -35,3 +35,13 @@ SNIS:Webserver Available on http://0.0.0.0:5000/
 It may take a while for the MATLAB parpool to start (20-30 seconds), but as soon as the server declares it is available, the **API** can be accessed.
 
 The server listens on port 5000 for connections from any IP address(es).
+
+In the production phase the server will be started and monitored by a Linux service named **_last-web-api_** (same as **_last-pipeline_**)
+
+# Accessing
+
+The **API** will be accessible from within the Weizmann Institute's VPN.  Any valid means of HTTP access can be used, among others:
+* The `wget` or `curl` Linux utilities
+* MATLAB calls to `webread` or `webwrite`
+* Various Python HTTP interfaces
+* Any other language or utility that provides HTTP access

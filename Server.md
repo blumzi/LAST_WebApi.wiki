@@ -20,8 +20,8 @@ In the development phase we will manualy start the **API** server.
 
 Command:
 ```bash
-ocs@last03e:~$ cd matlab/LAST/LAST_WebApi
-ocs@last03e:~/matlab/LAST/LAST_WebApi$ ./last-api-server &
+cd ~ocs/matlab/LAST/LAST_WebApi
+./last-api-server &
 ```
 Output:
 ```
@@ -32,4 +32,6 @@ Starting parallel pool (parpool) using the 'local' profile ...
 Connected to the parallel pool (number of workers: 12).
 SNIS:Webserver Available on http://0.0.0.0:5000/
 ```
-It may take a while if the MATLAB parpool need to be started, but as soon as the server declares it is available, we can access the **API**.
+It may take a while for the MATLAB parpool to start (20-30 seconds), but as soon as the server declares it is available, we can access the **API**.
+
+The server listens on port 5000 for connections from any IP address(es).

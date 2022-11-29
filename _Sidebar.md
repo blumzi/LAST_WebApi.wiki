@@ -2,14 +2,15 @@ The **SNIS** project
 * [Original features](SNIS.md#original)
 * [Our modifications](SNIS.md#Our_modifications)
 
-The **API** Servers
+Server side
 * [What/Where/When](Server#whereabouts)
 * [Starting up](Server#Startup)
 * [Accessing](Server#Accessing)
+* [URLs](ServerImplementation#urls)
+* [Methods](ServerImplementation#methods)
+* [Arguments](ServerImplementation#arguments)
+* [Replies](ServerImplementation#replies)
+* [Error handling](ServerImplementation#errors)
 
-The **API**
-* [URLs](API#urls)
-* [Methods](API#methods)
-* [Arguments](API#arguments)
-* [Replies](API#Replies)
-* [Error handling](API#errors)
+Client side
+* [Interface](ClientImplementation#interface)

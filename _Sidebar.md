@@ -25,5 +25,5 @@ Client side
 
 Wrapped equipment
 * [Expected interface(s)](WrappedEquipment#expected)
-  * [The Connected property](WrappedEquipment#connected)
+  * [The Connected property](WrappedEquipment#the_connected_property)
 * [Error reporting](Wrapped#errors)

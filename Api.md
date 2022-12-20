@@ -59,7 +59,7 @@ A ``Location`` is a ``strin`` containing the following elements:
 * ``<project>`` is one of ``LAST``, ``MAST``, ``PAST``, ``WFAST``
 * ``<node#>`` is a number denoting the node-id (site number) withing the above specified ``<project>``
 * ``<mount#>`` is the mount number within the specified ``node#``
-* ``<equip-type>`` is one of the equipment types in the table above (both canonical names and aliases are acce[ted)
+* ``<equip-type>`` is one of the equipment types in the table above (both canonical names and aliases are accepted)
 * ``<equip-id>`` is the equipment number, (e.g. camera2 addresses the camera number 2)
 
 The elements can be separated by `.` (dot) delimiters.

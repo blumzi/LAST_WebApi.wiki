@@ -5,6 +5,9 @@ The **SNIS** project
 Concepts
 * [API](Api#api)
 * [Addressability](Api#addressability)
+* [Equipment](Api#equipment)
+* [Location](Api#location)
+* [Locator](Api#locator)
 
 Server side
 * [What/Where/When](Server#whereabouts)

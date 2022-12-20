@@ -20,4 +20,9 @@ Server side
 * [Error handling](ServerImplementation#errors)
 
 Client side
-* [Interface](ClientImplementation#interface)
+* [API wrappers](ApiWrappers)
+* [API Base](ApiBase)
+
+Wrapped equipment
+* [Expected interface(s)](WrappedEquipment#expected)
+* [Error reporting](Wrapped#errors)

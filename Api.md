@@ -46,15 +46,16 @@ The following types are defined:
 
 | Canonical name | Accepted aliases |
 |----------|:-------------:|
-| controller | ctlr ctl |
-| camera | cam, c |
-| focuser | foc, f |
-| mount   | mnt |
+| ctlr | controller, ctl |
+| cam | camera, c |
+| foc | focuser, f |
+| mount | mnt, m |
+| switch | sw |
 | unit | u |
 
 ## ``Location``
 
-The following elements can be specified in a ``Location``
+A ``Location`` is a ``strin`` containing the following elements:
 * ``<project>`` is one of ``LAST``, ``MAST``, ``PAST``, ``WFAST``
 * ``<node#>`` is a number denoting the node-id (site number) withing the above specified ``<project>``
 * ``<mount#>`` is the mount number within the specified ``node#``
@@ -105,6 +106,6 @@ class Locator {
 }
 ```
 
-The ``Locator`` class constructor parses a ``'Location'`` string into its components.  If the location is on a remote machine, it also populates the remote machine's ``Hostname`` and ``IpAddress`` and sets ``IsRemote`` to ``true``.
+The [Locator()](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d32ba71d67eaf802f/%2Bobs/%2Bapi/Locator.m#L51) constructor parses a ``'Location'`` string into its components.  If the location is on a remote machine, it also populates the remote machine's ``Hostname`` and ``IpAddress`` and sets ``IsRemote`` to ``true``.
 
 Many **_LAST_** **API** class constructors can get either a ``Location`` or a ``Locator`` parameter.  A ``Location`` is internally transformed into a ``Locator``.

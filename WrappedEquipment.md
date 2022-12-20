@@ -16,7 +16,7 @@ properties(GetAccess=public,SetAccess=public)
 end
 ```
 
-### Why?
+### Reasoning
 
 Most of the wrapped objects need quite a few resources in order to operate
 * Serial port connections (mount, focuser)
@@ -25,7 +25,7 @@ Most of the wrapped objects need quite a few resources in order to operate
 
 The objects are usually operative _if-and-only-if_ they succesfully acquired these resources. They usually do this in their ``connect()`` method.
 
-The following guidelines apply:
+### Guidelines
 * Initially ``Connected`` is ``false``
 * If ``connect()`` succeds in acquiring all the required resources ``Connected`` becomes ``true``
 * Once ``Connected`` is ``true`` it can only be set to ``false`` (not ``true``)

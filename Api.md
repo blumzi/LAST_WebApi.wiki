@@ -42,7 +42,7 @@ We currently define the following addressable entities:
 The **_LAST_** **API** defines:
 
 ## Equipment
-The following types are defined:
+The [Equipment](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d32ba71d67eaf802f/%2Bobs/%2Bapi/Equipment.m#L25) class defines the following types:
 
 | Canonical name | Accepted aliases |
 |----------|:-------------:|

@@ -24,8 +24,7 @@ To incorporate this in the ``LAST_Handle`` code, the following code is suggested
 function reportError(L,varargin)
    ...
    L.report([msg, \n'])
-   CallerObjectName = % TBD
    
-   throw(MException("OCS:" + CallerObjectName, msg));
+   throw(MException("OCS:" + class(L), msg));
 ```
 

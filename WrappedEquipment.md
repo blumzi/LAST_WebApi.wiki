@@ -51,7 +51,7 @@ and the method ``goToCoord`` in the ``goToCoord.m`` file:
    function goToCoords(Obj, Args)
       arguments
           Obj
-          Args.Ra
+          Args.RA
           Args.Dec
       end
       ...

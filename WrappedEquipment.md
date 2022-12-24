@@ -32,17 +32,14 @@ end
 ```
 
 ## Method decorations
-Methods can be decorated in the same way as properties.  The difference is that a method's implementation can reside in a separate file.  In this case the method must be declared in a ``methods`` block within the ``classdef``, with the eappropriate decorations.
-
-Example: The method implementation is within the ``classdef``:
-```matlab
-```
+Methods can be decorated in the same way as properties.  The difference is that a method's implementation can reside in a separate file.  In this case the method must be declared in a ``methods`` block within the ``classdef``, with the appropriate decorations.
 
 Example: The method implementation is in a separate file.  The ``classdef`` is in ``mount.m``:
 ```matlab
 classdef mount < LAST_Handle
+
     methods(Description='api,must-be-connected')
-       goToCoords(Obj, )
+       goToCoords(Obj, 'Ra', ra, 'Dec', dec)
     end
 
    ...
@@ -50,6 +47,7 @@ end
 ```
 and the method ``goToCoord`` in the ``goToCoord.m`` file:
 ```matlab
+
    function goToCoords(Obj, Args)
       arguments
           Obj

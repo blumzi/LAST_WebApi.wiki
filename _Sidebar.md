@@ -24,6 +24,7 @@ Client side
 * [API Base](ApiBase)
 
 Wrapped equipment
+* [Decorated methods and properties](WrappedEquipment#decorations)
 * [Expected interface(s)](WrappedEquipment#expected)
   * [The Connected property](WrappedEquipment#the_connected_property)
 * [Error reporting](Wrapped#errors)

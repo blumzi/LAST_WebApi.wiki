@@ -6,6 +6,61 @@ The **_LAST_** **API** wraps the following ``LAST_OCS`` classes:
 * [obs.focuser]()
 * [obs.unit]()
 
+# Decorations
+The **API** automatically produces object wrappers for the above named objects. Only properties and methods that have been designated as **API** elements will be wrapped.  We use the 'Description' attribute, which is a free form text field, as a ``tags`` container.  The 'Description' may contain a comma separated list of the following ``tags``:
+* ``api`` - the element (property or method) is designated as an **API** element.  It will be wrapped for remote access.
+* ``display`` - the property is marked for display
+* ``must-be-connected`` - Access to the element (either property or method) will be allowed iff the object is 'Connected'
+
+## Property decorations
+Properties that share the same list of ``tags`` will be declared within the same ``properties`` block.
+
+Example:
+```matlab
+classdef mount < LAST_Handle
+   properties(Description='api,display,must-be-connected')
+      RA  double
+      Dec double
+   end
+
+   properties(Description='api')
+      Lat  double
+      Long double
+   end
+   ...
+end
+```
+
+## Method decorations
+Methods can be decorated in the same way as properties.  The difference is that a method's implementation can reside in a separate file.  In this case the method must be declared in a ``methods`` block within the ``classdef``, with the eappropriate decorations.
+
+Example: The method implementation is within the ``classdef``:
+```matlab
+```
+
+Example: The method implementation is in a separate file.  The ``classdef`` is in ``mount.m``:
+```matlab
+classdef mount < LAST_Handle
+    methods(Description='api,must-be-connected')
+       goToCoords(Obj, )
+    end
+
+   ...
+end
+```
+and the method ``goToCoord`` in the ``goToCoord.m`` file:
+```matlab
+   function goToCoords(Obj, Args)
+      arguments
+          Obj
+          Args.Ra
+          Args.Dec
+      end
+      ...
+   end
+```
+
+
 The wrapper expects the wrapped classes to provide the following items:
 
 ## The ``Connected`` property

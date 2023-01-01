@@ -72,6 +72,7 @@ Examples:
 | Location | Specifies |
 |----------|:-------------:|
 | LAST.3.2 | Mount #2, in node #3 (Northern Papua Guinea) of project ``LAST`` |
+| LAST.3.2w | Same as above, but accessed via the Westrn computer |
 | MAST.2.4 | Mount #4 in node (site) #2 (nearby Machu Pichu) of project ``MAST`` |
 
 ### Equipment locations

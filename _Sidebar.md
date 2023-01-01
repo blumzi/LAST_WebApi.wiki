@@ -22,6 +22,7 @@ Server side
 Client side
 * [API wrappers](ApiWrappers)
 * [API Base](ApiBase)
+* [Usage](ApiUsage)
 
 Wrapped equipment
 * [Decorated methods and properties](WrappedEquipment#decorations)

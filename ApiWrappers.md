@@ -1,6 +1,6 @@
 # **API** Wrappers
 
-These [objects](https://github.com/blumzi/LAST_Api/blob/30edeafbefe95871df682544e2b904f1a2d58ad4/%2Bobs/%2Bapi/Wrapper.m#L3) are automatically generated when ``makeApi`` is called.
+These [objects](https://github.com/blumzi/LAST_Api/blob/30edeafbefe95871df682544e2b904f1a2d58ad4/%2Bobs/%2Bapi/Wrapper.m#L3) are automatically generated when ``makeApi`` (see the [API Usage](https://github.com/blumzi/LAST_WebApi/wiki/ApiUsage)) is called.
 
 * The class to be wrapped (one of ``obs.mount``, ``obs.camera``, ``obs.focuser`` or ``obs.unit``) is deduced from the API ``Location``
 * If the respective ``obs.api.wrapper.{mount,camera,focuser,unit}`` (in ``~/matlab/LAST/LAST_Api/+obs/+api/+wrappers/{mount,camera,focuser,unit}.m``) does not exist, it is created

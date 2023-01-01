@@ -21,7 +21,7 @@ camera = makeApi('Project', 'LAST', 'NodeId', 1, 'MountId', 4, 'EquipType', 'cam
 ```
 
 ## Forcing a remote API
-If a ``Location`` results in a ``Local`` access (i.e. direct access to ``obs.mount`` on the current machine) we can force the **API** access to go throught the API-Web-Server (i.e. be encapsulated into an HTTP access) by adding the ``ForceRemote`` arguments.
+If a ``Location`` results in a ``Local`` access (i.e. direct access to ``obs.mount`` on the current machine) we can force the **API** access to go throught the API-Web-Server (i.e. be encapsulated into an HTTP access) by adding the ``ForceRemote`` argument.
 
 For example, assuming the process is running on host ``last03e``, the ``Location`` **LAST.1.3.cam1** will result in directly calling the ``obs.camera`` object.  To force an HTTP acces use:
 

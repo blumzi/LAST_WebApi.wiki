@@ -58,7 +58,7 @@ The [Equipment](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d
 A ``Location`` is a ``strin`` containing the following elements:
 * ``<project>`` is one of ``LAST``, ``MAST``, ``PAST``, ``WFAST``
 * ``<node#>`` is a number denoting the node-id (site number) withing the above specified ``<project>``
-* ``<mount#>`` is the mount number within the specified ``node#``
+* ``<mount#>[<side>]`` is the mount number within the specified ``node#``.  The mount number can (optoinally) have a ``<side>`` designator. This can be either ``e`` or ``w`` (defaults to ``e``).  When wanting to address a mount control box that is connected to the ``w`` computer (not the default ``e``) one can specify it with, for example ``LAST.1.3w``.
 * ``<equip-type>`` is one of the equipment types in the table above (both canonical names and aliases are accepted)
 * ``<equip-id>`` is the equipment number, (e.g. camera2 addresses the camera number 2)
 

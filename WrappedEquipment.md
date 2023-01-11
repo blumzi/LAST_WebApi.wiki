@@ -88,4 +88,10 @@ The objects are usually operative _if-and-only-if_ they succesfully acquired the
 * The object's destructor (``delete(Obj)``) should call ``disconnect()`` to properly release the resources.
 * (overkill, not now) The ``Connected`` getter should do its best to check that the object's methods can operate. It should return ``false`` otherwise.  It may even test if the equipment actually replies with a non-destructive interaction.
 
-The **API** wrapping code [dispatcher](https://github.com/blumzi/LAST_Api/blob/de3cbe469608e9c4e6fdfcda044673b1669e1b61/%2Bobs/%2Bapi/ApiBase.m#L222) has a flag whether to check if the wrapped object is ``Connected``, on a per-method basis.
+The **API** wrapping code [dispatcher](https://github.com/blumzi/LAST_Api/blob/de3cbe469608e9c4e6fdfcda044673b1669e1b61/%2Bobs/%2Bapi/ApiBase.m#L222) has a flag whether to check if the wrapped object is ``Connected``, on a per-method/property basis.
+
+# Guidelines for wrapped methods and properties
+## Arguments
+* Should use ``arguments`` blocks
+* Should not use ``varargin``
+* Should not interact with the user (there's no user when wrapped by a web server :-)

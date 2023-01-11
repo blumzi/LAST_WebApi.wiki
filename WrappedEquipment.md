@@ -64,7 +64,7 @@ The wrapper expects the wrapped classes to provide the following items:
 ## The ``Connected`` property
 
 ```matlab
-properties(GetAccess=public,SetAccess=public)
+properties(GetAccess=public,SetAccess=public,Description='api')
     Connected logical = false
 end
 ```

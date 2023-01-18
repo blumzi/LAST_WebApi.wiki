@@ -37,7 +37,7 @@ A ``Locator`` is an object that translates the ``Location`` string into workable
 
 Example: The ``Location`` **LOCAL.foc3** addresses
 * Focuser #3
-* On the local developoment machine
+* On the local development machine
 ```matlab
 >> l = obs.api.Locator('Location', 'LOCAL.foc3')
 
@@ -128,4 +128,26 @@ Specific:
  focuser:   inst.CelestronFocuser
 ```
 
+After making the change we can test that the ``Locator`` mechanism will use our choice of ``DriverClass` instead of the default.
+>> l = obs.api.Locator('Location', 'LOCAL.foc3')
 
+l = 
+
+  Locator with properties:
+
+       Location: "LOCAL.focuser3"
+    ProjectName: "LOCAL"
+         NodeId: []
+        MountId: []
+      MountSide: [0×0 string]
+      EquipType: Focuser
+        EquipId: 3
+       EquipPos: [0×0 string]
+        Project: [1×1 obs.api.Project]
+       Hostname: [0×0 string]
+      IpAddress: [0×0 string]
+    ForceRemote: 0
+       IsRemote: 0
+        IsLocal: 1
+    DriverClass: "inst.CelestronFocuser"
+```

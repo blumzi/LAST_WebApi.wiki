@@ -129,6 +129,7 @@ Specific:
 ```
 
 After making the change we can test that the ``Locator`` mechanism will use our choice of ``DriverClass` instead of the default.
+```matlab
 >> l = obs.api.Locator('Location', 'LOCAL.foc3')
 
 l = 
@@ -150,4 +151,87 @@ l =
        IsRemote: 0
         IsLocal: 1
     DriverClass: "inst.CelestronFocuser"
+```
+
+So, we convinced the ``Locator`` to use our class, moving on ...
+
+# Decorate the class
+Our ``inst.CelestronFocuser`` may have a whole cornucopia of properties and methods for its own, private life cycle.
+
+We need to select the properties and methods that will be exported to the **API**.  Only they will be included into the **API** wrapper.
+
+More on **API** decorations [here](WrappedEquipment#decorations).
+
+To test that our **API** decorations actually do what we expect them to do, we can make the **API** object and check the resulting ``obs.api.wrappers.focuser`` object.
+
+# Make an **API** wrapper
+
+**API** wrappers are actually Matlab classes that get created on-the-fly when we call the ``obs.api.makeApi`` function.
+
+We define two classes in this context:
+* The **_wrapped-class-_**, in our case ``inst.CelestronFocuser``
+* The **_wrapper-class_**, in our case ``obs.api.wrappers.focuser``
+
+The following apply:
+* The wrapper source files reside in ``~/matlab/LAST/LAST_Api/+obs/+api/+wrappers/<wrapper-class>.m``
+* If the **_wrapper-class_** source file exists and is not out-of-date, it is used
+* If the **_wrapper-class_** source file doesn't exist or is out-of-date, it is created (or overwritten).
+* The **_wrapper-class_** source file is out-of-date if one or more of the following applies
+  * Any of the **_wrapped-class_** source files is newer than the **_wrapper-class_** source file.
+  * The **_wrapper-class_** source file doesn't exist at all
+* The **_wrapper-class_** source file may be deleted at any stage (it is ignored by ``git``) and will be created when the next ``obs.api.makeApi()`` is called
+
+The next step will be to test the **API** wrapper object.
+
+# Test local **API**
+
+Let's create an **API** object for our focuser
+
+```matlab
+>> f = obs.api.makeApi('Location', 'LOCAL.foc3')
+10:32:13.153 [INF] Wrapper.make: Using existing wrapper for 'inst.CelestronFocuser' in '/home/ocs/matlab/LAST/LAST_Api/+obs/+api/+wrappers/focuser.m'
+{inst.CelestronFocuser} Expected configuration obs.focuser/obs.focuser..create.yml not found, using default values
+Release the mirror of the telescope using the two black knobs at the bottom!!!
+Is the mirror unlocked? [y/n]
+y
+10:32:14.598 [INF] Created semaphore with 'Key'=0xBABE5003 (3133034499) for 'EquipType='Focuser' EquipId=3
+10:32:14.601 [INF] ApiBase.createDispatch: Created 'focuser' API (DriverClass=inst.CelestronFocuser) for Location='LOCAL.focuser3'
+
+f = 
+
+  focuser with properties:
+
+              Created: '2023-01-17 14:55:57.435'
+         WrapperClass: "obs.api.wrappers.focuser"
+    WrappedProperties: [0×1 containers.Map]
+       WrappedMethods: [0×1 containers.Map]
+     WrappedClassMeta: [1×1 meta.class]
+              Locator: [1×1 obs.api.Locator]
+                Local: [1×1 inst.CelestronFocuser]
+               Remote: []
+         WrappedClass: "inst.CelestronFocuser"
+```
+If this example were derived from a work-in-progress case (at least some of the properties and/or methods of the ``WrappedClass`` were decorated with the ``**api**`` tag, the ``WrappedProperties`` and ``WrappedMethods`` would hold the respective lists.
+
+We can examine the ``f.Locator`` object and check it has the right contents.
+
+The ``f.Local`` object is actually an instance of the ``WrappedClass``, in our case ``inst.CelestronFocuser``.
+
+We can check the object's class with:
+```matlab
+>> class(f)
+
+ans =
+
+    'obs.api.wrappers.focuser'
+```
+
+We can have a look at the source with:
+```matlab
+edit obs.api.wrappers.focuser
+```
+
+Assuming the ``Position`` property was decorated with an **api** tag, we can get its value with
+```matlab
+f.Position
 ```

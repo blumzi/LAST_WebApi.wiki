@@ -30,3 +30,14 @@ Wrapped equipment
   * [The Connected property](WrappedEquipment#the_connected_property)
 * [Logging](Wrapped#logging)
 * [Error reporting](Wrapped#errors)
+
+Developing an API for an existent driver class
+* [Goals](Development#goals)
+* Stages
+  * [Select a class](Development#pick_a_class)
+  * [Decorate the class](Development#decorate_the_class)
+  * [Verify the Locator](Development#verify_locator)
+  * [Make an API wrapper](Development#make_an_api_wrapper)
+* Testing
+  * [Test a Local API](Development#test_local_api)
+  * [Test a Remote API](Development#test_remote_api)

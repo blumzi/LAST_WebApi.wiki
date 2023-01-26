@@ -41,21 +41,16 @@ Example: The method implementation is in a separate file.  The ``classdef`` is i
 classdef mount < LAST_Handle
 
     methods(Description='api,must-be-connected')
-       goToCoords(Obj, 'Ra', ra, 'Dec', dec)
+       goToTarget(Obj, Long, Lat)
     end
 
    ...
 end
 ```
-and the method ``goToCoord`` in the ``goToCoord.m`` file:
+and the method ``goToTarget`` in the ``goToTarget.m`` file:
 ```matlab
 
-   function goToCoords(Obj, Args)
-      arguments
-          Obj
-          Args.RA
-          Args.Dec
-      end
+   function goToTarget(Obj, Long, Lat)
       ...
    end
 ```
@@ -92,8 +87,16 @@ The objects are usually operative _if-and-only-if_ they succesfully acquired the
 
 The **API** wrapping code [dispatcher](https://github.com/blumzi/LAST_Api/blob/de3cbe469608e9c4e6fdfcda044673b1669e1b61/%2Bobs/%2Bapi/ApiBase.m#L222) has a flag whether to check if the wrapped object is ``Connected``, on a per-method/property basis.
 
+## The ``Digest`` property
+Objects wrapped by the **API** **MUST** have a property named ``Digest``.
+
+### Reasoning
+In the near future we'll use this property to minimize the number of accesses to a wrapped object in order to get the properties shown in the MATLAB workspace.
+
+For the time-being the ``Digest`` property may be just declared and left empty.
+
 # Guidelines for wrapped methods and properties
 ## Arguments
-* Should use ``arguments`` blocks
+* **MUST** not use ``arguments`` blocks, only **_positional arguments_**.
 * Should not use ``varargin``
 * Should not interact with the user (there's no user when wrapped by a web server :-)

@@ -68,7 +68,7 @@ Let's see how the **SNIS** works
       * The ``OCS`` Application will dispatch the Web request via the MATLAB sentence ``cameras(2).startExposure(300)``
 * The server starts listening on all the machine's IP addresses on port 5000 (can be changed [here](https://github.com/blumzi/LAST_WebApi/blob/59b3e1fe6aad53aeb764aa1eef94b2b27a9649c8/snisWebSite/%2Bobs/SnisOCS.m#L19))
 * Requests are sent from various machines and are received by the server
-* The server uses [this](https://github.com/blumzi/LAST_WebApi/blob/59b3e1fe6aad53aeb764aa1eef94b2b27a9649c8/%2BSimple/%2BNet/%2BHttpHandlers/WebServiceHttpHandler.m#L6) code to check if the request matches any of the Web APIs.  The **LAST API** handles URLs that start with **``ocs/api/v1/``** and then a valid equipment qualifier.  The valid words are:
+* The server uses [this](https://github.com/blumzi/LAST_WebApi/blob/59b3e1fe6aad53aeb764aa1eef94b2b27a9649c8/%2BSimple/%2BNet/%2BHttpHandlers/WebServiceHttpHandler.m#L6) code to check if the request matches any of the Web APIs.  The **LAST API** handles URLs that start with **``ocs/api/v1/equipment``** where **``equipment``** is one of the following valid words are:
 
 ```matlab
 >> obs.api.Equipment.validWords

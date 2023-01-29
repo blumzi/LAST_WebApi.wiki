@@ -18,6 +18,7 @@ Server side
 * [Arguments](ServerImplementation#arguments)
 * [Replies](ServerImplementation#replies)
 * [Error handling](ServerImplementation#errors)
+* [Internals - how does it work](ServerImplementation#internals)
 
 Client side
 * [API wrappers](ApiWrappers)

@@ -73,7 +73,7 @@ The wrapped class' constructor may use the ``Locator``'s properties for things l
   * ``Locator.EquipId``
 
 ## The Logger
-When the wrapped class' constructor is called, it gets a ``obs.api.Locator``-type argument.  This ``Locator`` will already have a ``Logger`` field (of type ``obs.api.ApiLogger`` (see [here](https://github.com/blumzi/LAST_Api/blob/146c7787a4e2056fadb7012ecb7aee517e84bc3c/%2Bobs/%2Bapi/ApiLogger.m#L1)).
+When the wrapped class' constructor is called, it gets an ``obs.api.Locator``-type argument.  This ``Locator`` will already have a ``Logger`` field (of type ``obs.api.ApiLogger`` (see [here](https://github.com/blumzi/LAST_Api/blob/146c7787a4e2056fadb7012ecb7aee517e84bc3c/%2Bobs/%2Bapi/ApiLogger.m#L1)).
 
 A typical use would be:
 
@@ -96,7 +96,9 @@ classdef MyClass
   end
 
 end
-```  
+``` 
+
+More about the ``ApiLogger`` [here](Wrapped#the-apilogger)
 
 ## The ``Connected`` property
 

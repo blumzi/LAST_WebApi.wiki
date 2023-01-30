@@ -31,6 +31,7 @@ Wrapped equipment
   * [The Constructor](WrappedEquipment#the-constructor)
   * [The Connected property](WrappedEquipment#the-connected-property)
   * [The Digest property](WrappedEquipment#the-digest-property)
+  * [The Logger](WrappedEquipment#the-logger)
 * [Logging](Wrapped#logging)
 * [Error reporting](Wrapped#errors)
 

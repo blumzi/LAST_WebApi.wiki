@@ -29,6 +29,7 @@ Wrapped equipment
 * [Decorated methods and properties](WrappedEquipment#decorations)
 * [Expected interface(s)](WrappedEquipment#expected)
   * [The Connected property](WrappedEquipment#the_connected_property)
+  * [The Digest property](WrappedEquipment#the_digest_property)
 * [Logging](Wrapped#logging)
 * [Error reporting](Wrapped#errors)
 

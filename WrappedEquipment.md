@@ -58,6 +58,46 @@ and the method ``goToTarget`` in the ``goToTarget.m`` file:
 
 The wrapper expects the wrapped classes to provide the following items:
 
+## The Constructor
+The wrapped class' constructor will be called and passed a single argument of type ``obs.api.Locator`` (see properties [here](https://github.com/blumzi/LAST_Api/blob/146c7787a4e2056fadb7012ecb7aee517e84bc3c/%2Bobs/%2Bapi/Locator.m#L26)).
+
+The wrapped class' constructor may use the ``Locator``'s properties for things like:
+* Build a configuration file name using either the pre-made field:
+  * ``Locator.Location``
+
+  or the separate fields:
+
+  * ``Locator.ProjectName``
+  * ``Locator.NodeId``
+  * ``Locator.MountId``
+  * ``Locator.EquipId``
+
+## The Logger
+When the wrapped class' constructor is called, it gets a ``obs.api.Locator``-type argument.  This ``Locator`` will already have a ``Logger`` field (of type ``obs.api.ApiLogger`` (see [here](https://github.com/blumzi/LAST_Api/blob/146c7787a4e2056fadb7012ecb7aee517e84bc3c/%2Bobs/%2Bapi/ApiLogger.m#L1)).
+
+A typical use would be:
+
+```matlab
+classdef MyClass
+
+  properties
+     Logger obs.api.ApiLogger
+  end
+
+  methods
+    function Obj = MyClass(Locator)
+      Obj.Logger = Locator.Logger;
+      ...
+
+      Obj.Logger.log(LogLevel.Info, "Hello world");
+    end
+
+    ...
+  end
+
+end
+```  
+
 ## The ``Connected`` property
 
 ```matlab

@@ -61,7 +61,7 @@ Let's see how the **SNIS** works
   * A ``POC`` (Proof Of Concept) API that gets two numbers and performs arithmetic operations on them.
   * The ``OCS`` Application, which deals with our project's Web API.
     * [This](https://github.com/blumzi/LAST_WebApi/blob/main/snisWebSite/%2Bobs/SnisOcsApp.m) is the actual source.
-    * The main functionality is the lives [here](https://github.com/blumzi/LAST_WebApi/blob/59b3e1fe6aad53aeb764aa1eef94b2b27a9649c8/snisWebSite/%2Bobs/SnisOcsApp.m#L46).  This is where our main dispatch table is defined.
+    * The main functionality lives [here](https://github.com/blumzi/LAST_WebApi/blob/59b3e1fe6aad53aeb764aa1eef94b2b27a9649c8/snisWebSite/%2Bobs/SnisOcsApp.m#L46).  This is where our main dispatch table is defined.
     * There will be one array of objects per each type of object that will be addressable via the **API**.  
     * The objects (mounts, cameras, focusers, units, etc.) at the various indexes will be addressable via the _URL_.  Let's take, for example, the second camera on the current machine:
       * We use the URL **``http://<host>:5000/ocs/api/v1/camera/2/startExposure?Duration=300``** to address it.

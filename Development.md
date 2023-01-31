@@ -22,16 +22,16 @@ The ``Location`` **_WFAST.1.controller1_** addresses
 * Of the **WFAST** project
 
 ### Aliases
-The ``Location`` mechanism recognizes the following full-names and shortcuts (aliases) for naming the equipment:
+The ``Location`` mechanism recognizes the following canonical-names and shortcuts (aliases) for naming the equipment:
 
-|Full Name|Aliases|
+|Canonical Name|Aliases|
 |---------|-------|
 |controller| ctlr, ctl|
 |mount| mnt, m|
 |switch| sw, s|
 |camera| cam, c|
 |focuser| foc, f|
-|unit||
+|unit|u|
 ## ``Locator``
 A ``Locator`` is an object that translates the ``Location`` string into workable information.
 
@@ -235,3 +235,5 @@ Assuming the ``Position`` property was decorated with an **api** tag, we can get
 ```matlab
 f.Position
 ```
+
+# Test a remote **API**

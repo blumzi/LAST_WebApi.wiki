@@ -237,3 +237,7 @@ f.Position
 ```
 
 # Test a remote **API**
+
+# Examples of working urls:
+
+*  http://127.0.0.1:5000/ocs/api/v1/focuser/1/Limits

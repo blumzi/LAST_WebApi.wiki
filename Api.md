@@ -55,36 +55,74 @@ The [Equipment](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d
 
 ## ``Location``
 
-A ``Location`` is a ``strin`` containing the following elements:
-* ``<project>`` is one of ``LAST``, ``MAST``, ``PAST``, ``WFAST``
-* ``<node#>`` is a number denoting the node-id (site number) withing the above specified ``<project>``
-* ``<mount#>[<side>]`` is the mount number within the specified ``node#``.  The mount number can (optoinally) have a ``<side>`` designator. This can be either ``e`` or ``w`` (defaults to ``e``).  When wanting to address a mount control box that is connected to the ``w`` computer (not the default ``e``) one can specify it with, for example ``LAST.1.3w``.
-* ``<equip-type>`` is one of the equipment types in the table above (both canonical names and aliases are accepted)
-* ``<equip-id>`` is the equipment number, (e.g. camera2 addresses the camera number 2)
+The following paragraphs use the following notations:
+* ``<field-name>``: Placeholder for a variable field name
+* {``alt1``|``alt2``|``alt3``}: Three alternative literals
+* [``<field-name>``]: Optional field name
 
-The elements can be separated by `.` (dot) delimiters.
+
+The following location types are supported
+
+### Controller locations
+
+At each project node there may be one or more controler machines.  For example, the **LAST** project has a single controller machine at the _Neot Smadar_ site.  It is named **``last0``**.
+
+**_Canonical_**: 
+* ``<project-name>``.``<node#>``.{``controller``|``ctlr``|``ctl``}[``<id>``]
+
+**_Examples_**:
+* ``LAST.1.controller1``
+* ``MAST.1.ctlr2``
+
 
 ### Mount locations
-A string with the format ``<project>.<node#>.<mount#>``
 
-Examples:
+At each project node there may be one or more mounts.  For example, the **LAST** project has:
+* Twelve mounts at the _Neot Smadar_ site.
+* Each mount has two addressable machines, one on each ``<mount-side>`` the Eastern and the Western one.
+* If no ``<mount-side>`` is specified, the default is East (``e``)
+* The _mount location_ addresses the mount control box, which is connected to the ``<mount-side>`` machine
 
-| Location | Specifies |
-|----------|:-------------:|
-| LAST.3.2 | Mount #2, in node #3 (Northern Papua Guinea) of project ``LAST`` |
-| LAST.3.2w | Same as above, but accessed via the Western computer |
-| MAST.2.4 | Mount #4 in node (site) #2 (nearby Machu Pichu) of project ``MAST`` |
+**_Canonical_**: 
+* ``<project-name>``.``<node#>``.{``mount``|``mnt``|``m``}``<mount-id>``[``<mount-side>``]
 
-### Equipment locations
-A string with the format ``<project>.<node#>.<mount#>.<equip-type><equip-id>``
+**_Examples_**:
+* ``LAST.1.controller1``
+* ``MAST.1.ctlr2``
 
-Examples:
 
-| Location | Specifies |
-|----------|:-------------:|
-| LAST.3.2.cam3 | Camera #3, Mount #2, in node #3 (Northern Papua Guinea) of project ``LAST`` |
-| MAST.2.4.foc4 | Focuser #4, Mount #4 in node (site) #2 (nearby Machu Pichu) of project ``MAST`` |
+### Equipment location
 
+The machines on each ``<mount-side>`` control:
+* Physical equipments (e.g. focusers, cameras)
+* Virtual equipments (e.g. units)
+Each of these equipment items a located via their specific machine.
+
+**_Canonical_**:
+* ``<project-name>``.``<node#>``.{``mount``|``mnt``|``m``}``<mount-id>``[``<mount-side>``].``<equip-type><equip-id>``
+
+**_Examples_**:
+* **``LAST.1.mount2.camera1``** - Camera #1 of mount #2
+
+|Field|Value|
+|-----|-----|
+|ProjectName|**LAST**| 
+|NodeId|**1**|
+|MountId|**2**|
+|MountSide|**e**|
+|EquipType|**Camera**|
+|EquipId|**1**|
+
+* **``LAST.1.mount3.focuser3``** - Focuser #3 of mount #3
+
+|Field|Value|
+|-----|-----|
+|ProjectName|**LAST**| 
+|NodeId|**1**|
+|MountId|**3**|
+|MountSide|**w**|
+|EquipType|**Focuser**|
+|EquipId|**3**|
 
 ## Locator
 

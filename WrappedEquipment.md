@@ -9,7 +9,7 @@ The **_LAST_** **API** wraps the following ``LAST_OCS`` classes:
 # Decorations
 The **API** automatically produces object wrappers for the above named objects. Only properties and methods that have been designated as **API** elements will be wrapped.  We use the 'Description' attribute, which is a free form text field, as a ``tags`` container.  The 'Description' may contain a comma separated list of the following ``tags``:
 * ``api`` - the element (property or method) is designated as an **API** element.  It will be wrapped for remote access.
-* ``display`` - the property is marked for display
+* ``display`` - the property is marked for display.  By default the **API** will mark wrapped properties as ``Hidden`` (to prevent costly intrinsic getting of remote properties when the _MATLAB_ workspace displays the object).  The ``display`` decoration instructs the **API** not to hide the specific property (i.e. remote getting of the property will occur when the workspace displays the object)
 * ``must-be-connected`` - Access to the element (either property or method) will be allowed iff the 'Connected' property is ``true``.  If a property or method were decorated with the ``must-be-connected`` tag the **API** wrapper:
   * Checks at wrapper-generation-time that the class has a ``Connected`` property (must have ``Description='api'``)
   * Checks at runtime that ``Obj.Connected == true`` when the property getter/setter or the method are called

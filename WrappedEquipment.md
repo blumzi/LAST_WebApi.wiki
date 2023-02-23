@@ -102,6 +102,8 @@ More about the ``ApiLogger`` [here](Wrapped#the-apilogger)
 
 ## The ``Connected`` property
 
+**_NOTE_**  If the class has a ``Connected`` property, it **_MUST_** be declared (it is not enough to create it implicitly in the code).  When the ``obs.api.Wrapper`` mechanism is asked to implement the ``must-be-connected`` decoration, it will check that the property exists, upfront.
+
 ```matlab
 properties(GetAccess=public,SetAccess=public,Description='api')
     Connected logical = false

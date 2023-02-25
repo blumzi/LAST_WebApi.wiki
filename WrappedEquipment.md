@@ -20,12 +20,12 @@ Properties that share the same list of ``tags`` will be declared within the same
 Example:
 ```matlab
 classdef mount < LAST_Handle
-   properties(Description='api,display,must-be-connected')
+   properties(Description='tag1,tag2,...,tagN')
       RA  double
       Dec double
    end
 
-   properties(Description='api')
+   properties(Description='tag1')
       Lat  double
       Long double
    end
@@ -40,7 +40,7 @@ Example: The method implementation is in a separate file.  The ``classdef`` is i
 ```matlab
 classdef mount < LAST_Handle
 
-    methods(Description='api,must-be-connected')
+    methods(Description='tag1,tag2')
        goToTarget(Obj, Long, Lat)
     end
 

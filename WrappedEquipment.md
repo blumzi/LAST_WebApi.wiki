@@ -25,7 +25,7 @@ The following steps occur behind-the-scenes:
   * The caller gets the output(s) either from the ``Local`` or ``Remote`` objects
 
 # What class does ``obs.api.makeApi`` wrap?
-This decision is made by the ``Locator`` object, which parses the ``Location`` into its components and uses the ``obs.api.Locator.yml`` configuration file.  This is an example of such a file:
+This decision is made by the ``Locator`` object, which parses a ``Location`` into its components and uses the ``obs.api.Locator.yml`` configuration file.  This is an example of such a file:
 ```yaml
 ---
 #

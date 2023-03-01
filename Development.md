@@ -156,7 +156,7 @@ l =
 So, we convinced the ``Locator`` to use our class, moving on ...
 
 # Decorate the class
-Our ``inst.CelestronFocuser`` may have a whole cornucopia of properties and methods for its own, private life cycle.
+Our ``inst.CelestronFocuser`` may have a ornucopia of properties and methods for its own, private life cycle.
 
 We need to select the properties and methods that will be exported to the **API**.  Only they will be included into the **API** wrapper.
 
@@ -194,7 +194,7 @@ Let's create an **API** object for our focuser
 Release the mirror of the telescope using the two black knobs at the bottom!!!
 Is the mirror unlocked? [y/n]
 y
-10:32:14.598 [INF] Created semaphore with 'Key'=0xBABE5003 (3133034499) for 'EquipType='Focuser' EquipId=3
+10:32:14.598 [INF] Created semaphore with 'Key'=0xBABE5003 (3133034499) for EquipType='Focuser' EquipId=3
 10:32:14.601 [INF] ApiBase.createDispatch: Created 'focuser' API (DriverClass=inst.CelestronFocuser) for Location='LOCAL.focuser3'
 
 f = 

@@ -1,6 +1,36 @@
-# Expected interface
+# Method of operation
 
-The **_LAST_** **API** wraps the following ``LAST_OCS`` classes:
+The one-and-only interface to the **LAST API** mechanism is the use of the ``obs.api.makeApi`` function, as in the following example:
+```matlab
+Focuser = obs.api.makeApi('Location', 'LAST.1.mount11.focuser2');
+Focuser.Pos
+ans =
+   21300
+```
+The following steps occur behind-the-scenes:
+* The ``makeApi`` function returns a _wrapper-object_ for the _driver-object_ at which the ``Location`` points. The code for the wrapper is either generated (in **``~ocs/LAST/LAST_Api/+obs/+api/+wrappers``**) or used if it already exists and is up-to-date.  From this point onward, using the _wrapper-object_ is identical with using the underlaying _driver-object_.
+* When a wrapped property is got or set, or a wrapped method is called, the _wrapper-object_ dispatches the call either to:
+  * A ``Local`` instance of the _driver-object_, if the ``Location`` points to the local machine, or
+  * A ``Remote`` object if the ``Location`` points to a remote machine.  The ``Remote`` object:
+    * Encodes the property/method call (and arguments) into an URL and produces an ``HTTP GET`` call to a **API** server on the machine at which the ``Location`` points.
+      * The server:
+        * At initialization time creates instances of _wrapper-objects_ using the ``obs.api.makeApi`` interface, with ``Location`` pointing to local objects.
+        * Gets and validates the URL from the HTTP request
+        * Parses the URL and derives from it the respective _wrapper-object_, the property or method and the respective arguments
+        * Invokes the respective property/method of the _wrapper-object_
+        * Creates and returns an HTTP response that has **_Value_**, **_Error_** and **_ErrorReport_** fields
+          * If any exception occured, the **_Value_** field will be empty and the **_Error_** and **_ErrorReport_** fields contain the relevant information
+          * If no exception occurred, the **_Error_** and **_ErrorReport_** fields will be empty and the **_Value_** field will contain the _JSON_ encoded output(s).
+    * The ``Remote`` object unwraps the HTTP response.  If an exception occurred on the remote side, it is thrown, otherwise the outputs are extracted (from the **_Value_** field) and returned to the caller
+  * The caller gets the output(s) either from the ``Local`` or ``Remote`` objects
+
+# How does the ``obs.api.makeApi`` know which driver-object to wrap?
+This decision is made by the ``Locator`` object, which parses the ``Location`` into its components and uses the ``obs.api.Locator.yml`` configuration file.  This is an example of such a file:
+```yaml
+```
+The file allows per-machine configuration of which _driver-object_ to wrap for each of the canonical equipment types (**``mount``**, **``camera``**, **``focuser``**, **``unit``**, etc.)
+
+The wrappers act as a go-between the driver class user (code that calls ``obs.api.makeApi('Location', ...)``)
 * [obs.mount]()
 * [obs.camera]()
 * [obs.focuser]()

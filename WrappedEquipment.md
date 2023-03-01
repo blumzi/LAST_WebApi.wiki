@@ -24,17 +24,90 @@ The following steps occur behind-the-scenes:
     * The ``Remote`` object unwraps the HTTP response.  If an exception occurred on the remote side, it is thrown, otherwise the outputs are extracted (from the **_Value_** field) and returned to the caller
   * The caller gets the output(s) either from the ``Local`` or ``Remote`` objects
 
-# How does the ``obs.api.makeApi`` know which driver-object to wrap?
+# What class does ``obs.api.makeApi`` wrap?
 This decision is made by the ``Locator`` object, which parses the ``Location`` into its components and uses the ``obs.api.Locator.yml`` configuration file.  This is an example of such a file:
 ```yaml
+---
+#
+# This file configures values for obs.api.Locator.DriverClass field
+#
+# If a specific overwrite exists, it takes precedence.  If not, the respective
+#  default is used.
+#
+# NOTE:
+#   The equipment names must be canonical (i.e.: mount, camera, focuser, unit)
+#
+
+default:
+ mount:     obs.mount
+ camera:    obs.camera
+ focuser:   inst.CelestronFocuser
+ unit:      obs.unit
+
+#
+# Per-host overwrites.  The example below shows, for host last02e:
+#  - A specific focuser class
+#  - A default focuser class
+#  - A default camera class
+#  - Other, not specified, equipment types will get their value(s) from
+#     the defaults above.
+#
+# last02e:
+#   focuser2: specific.class.for.focuser.2.on.last02e
+#   focuser:  default.focuser.class.on.last02e
+#   camera:   default.camera.class.on.last02e
+#
+
+#
+# Entries for the 'LOCAL' project.  This is used for local (on the current host)
+#  development of API entities.
+#
+# NOTES:
+#  - The LOCAL section should ALWAYS be commented-out when checked-in
+#  - The LOCAL entry actally FAKES a real machine and, as such it MUST
+#     fake some more information:
+#      NodeId and ProjectName - are taken from config/obs.api.Nodes.yml/This.{NodeId,ProjectName}
+#
+#      MountId, MountSide - must be supplied in the 'LOCAL' entry below
+#
+#
+#LOCAL:
+# focuser: inst.CelestronFocuser
+# MountId: 7
+# MountSide: e
 ```
 The file allows per-machine configuration of which _driver-object_ to wrap for each of the canonical equipment types (**``mount``**, **``camera``**, **``focuser``**, **``unit``**, etc.)
 
-The wrappers act as a go-between the driver class user (code that calls ``obs.api.makeApi('Location', ...)``)
-* [obs.mount]()
-* [obs.camera]()
-* [obs.focuser]()
-* [obs.unit]()
+# How to fake your hostname
+The computers in the **LAST** ecosystem are known by their host names, which conform to some strict rules:
+* The names conform to the pattern **``last<mount-id><mount-side>``**, where:
+  * **``<mount-id>``** is a two digit, zero-padded on the left side number between 01 and 12
+  * **``<mount-side>``** end is either **``e``** or **`w`** (for east and west)
+* There are relationships between the two computers on the same ``<mount-id>``, such as cross mounting of their data dirctories
+* There is one _controller_ computer named **``last0``**.
+* The **API** subsystem uses this naming convention to decide, for example, to which machine to send the accesses to focuser/camera [1..2] and [3..4]
+
+In case you work on a non-LAST machine (e.g. your personal laptop), you can fake the hostname via a configuration file (**``~ocs/matlab/LAST/LAST_config/config/obs.api.Hostname.yml``**).  The file is consulted by the ``obs.api.ConfiguredHostname`` class and has just one field, as in this example:
+```yaml
+#
+# This config file can override the hostname used
+#  by the obs.api.Locator class.
+# The intended use is when you run either the API or the WebApi
+#  on a non-LAST machine
+#
+# This occurs on two occasions:
+#   1. On the API side, when the Locator decides whether
+#       to use a local or a remote connection to the wrapped class
+#   2. On the WebApi side, where the server receives requests
+#
+
+#
+# The only configuration field is EffectiveHostname (see below).
+# Uncomment and change it.
+#
+EffectiveHostname: last08w
+```
+With such a configuration file in place both the client and server sides of the **API** will think the current hostname is **``last08w``**.
 
 # Decorations
 The **API** automatically produces object wrappers for the above named objects. Only properties and methods that have been designated as **API** elements will be wrapped.  We use the 'Description' attribute, which is a free form text field, as a ``tags`` container.  The 'Description' may contain a comma separated list of the following ``tags``:

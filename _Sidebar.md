@@ -26,6 +26,9 @@ Client side
 * [Usage](ApiUsage)
 
 Wrapped equipment
+* [Method of operation](WrappedEquipment#method-of-operation)
+* [What class does ``obs.api.makeApi`` wrap?](WrappedEquipment#what-class-does-obsapimakeapi-wrap)
+* [How to fake your hostname](WrappedEquipment#how-to-fake-your-hostname)
 * [Decorated methods and properties](WrappedEquipment#decorations)
 * [Expected interface(s)](WrappedEquipment#expected)
   * [The Constructor](WrappedEquipment#the-constructor)

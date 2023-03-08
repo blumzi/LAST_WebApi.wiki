@@ -28,7 +28,7 @@ The ``Location`` mechanism recognizes the following canonical-names and shortcut
 |---------|-------|
 |controller| ctlr, ctl|
 |mount| mnt, m|
-|switch| sw, s|
+|pswitch| psw, ps|
 |camera| cam, c|
 |focuser| foc, f|
 |unit|u|

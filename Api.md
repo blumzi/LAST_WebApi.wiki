@@ -50,7 +50,7 @@ The [Equipment](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d
 | cam | camera, c |
 | foc | focuser, f |
 | mount | mnt, m |
-| switch | sw |
+| pswitch | psw,ps |
 | unit | u |
 
 ## ``Location``

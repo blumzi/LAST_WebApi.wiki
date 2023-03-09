@@ -209,7 +209,8 @@ More about the ``ApiLogger`` [here](Wrapped#the-apilogger)
 
 ```matlab
 properties(GetAccess=public,SetAccess=public,Description='api')
-    Connected logical = false
+    Connected; % note: cannot be "logical = false", because, API will pass it as a string
+               % therefore, it defaults to [], which is a case which must be treated too
 end
 ```
 
@@ -231,6 +232,27 @@ The objects are usually operative _if-and-only-if_ they succesfully acquired the
 * The ``disconnect()`` method reverses the work done by ``connect()`` by releasing _ALL_ the acquired resources in a manner that allows ``Connected`` to be set again to ``true``.
 * The object's destructor (``delete(Obj)``) should call ``disconnect()`` to properly release the resources.
 * (overkill, not now) The ``Connected`` getter should do its best to check that the object's methods can operate. It should return ``false`` otherwise.  It may even test if the equipment actually replies with a non-destructive interaction.
+
+Suggested code fot the `.Connected` setter, when methods `.connect()` and `.disconnect()` are already present:
+```matlab
+function set.Connected(F,tf)
+    % when called via the API, the argument is received as a string
+    if isa(tf,'string')
+          tf=eval(tf);
+    end
+    if isempty(F.Connected)
+        F.Connected=false;
+    end
+    % don't try to connect if already connected, as per API wiki
+    if ~F.Connected && tf
+       F.Connected=F.connect;
+    elseif F.Connected && ~tf
+       F.Connected=~F.disconnect;
+    end
+end
+```
+Note that this way the methods `.connect()` and `.disconnect()` should return a logical "success", and MUST not try to set `.Connected` themselves, which would cause infinite recursion.
+
 
 The **API** wrapping code [dispatcher](https://github.com/blumzi/LAST_Api/blob/de3cbe469608e9c4e6fdfcda044673b1669e1b61/%2Bobs/%2Bapi/ApiBase.m#L222) has a flag whether to check if the wrapped object is ``Connected``, on a per-method/property basis.
 

@@ -233,7 +233,7 @@ The objects are usually operative _if-and-only-if_ they succesfully acquired the
 * The object's destructor (``delete(Obj)``) should call ``disconnect()`` to properly release the resources.
 * (overkill, not now) The ``Connected`` getter should do its best to check that the object's methods can operate. It should return ``false`` otherwise.  It may even test if the equipment actually replies with a non-destructive interaction.
 
-Suggested code fot the `.Connected` setter, when methods `.connect()` and `.disconnect()` are already present:
+Suggested code for the `.Connected` setter, when methods `.connect()` and `.disconnect()` are already present:
 ```matlab
 function set.Connected(F,tf)
     % when called via the API, the argument is received as a string

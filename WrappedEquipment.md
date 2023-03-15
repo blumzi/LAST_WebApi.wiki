@@ -116,6 +116,17 @@ The **API** automatically produces object wrappers for the above named objects. 
 * ``must-be-connected`` - Access to the element (either property or method) will be allowed iff the 'Connected' property is ``true``.  If a property or method were decorated with the ``must-be-connected`` tag the **API** wrapper:
   * Checks at wrapper-generation-time that the class has a ``Connected`` property (must have ``Description='api'``)
   * Checks at runtime that ``Obj.Connected == true`` when the property getter/setter or the method are called
+* ``encode_ArgName`` - The standard method of passing method argument values via URLs only supports scalar argument values.  We support most _Matlab_ data constructs (those that can be JSON encoded/decoded, such as structure arrays, etc.) by encoding them at source and decoding them at destination.  To ask the **API** to encode/decode specific method arguments we need to decorate them with special tags, as in:
+```matlab
+%
+% Arguments FancyArg and SpecialArg will be encoded/decoded by the API
+%
+methods(Description='api, encode_FancyArg, encode_SpecialArg')
+   function myfunc(SimpleArg, FancyArg, AnotherSimpleArg, SpecialArg)
+     % do something
+   end
+end
+```
 
 ## Property decorations
 Properties that share the same list of ``tags`` will be declared within the same ``properties`` block.

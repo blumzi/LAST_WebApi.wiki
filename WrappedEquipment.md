@@ -120,6 +120,9 @@ The **API** automatically produces object wrappers for the above named objects. 
 ## Property decorations
 Properties that share the same list of ``tags`` will be declared within the same ``properties`` block.
 
+Properties may have a property-specific ``tag``, namely:
+* ``encode_Value`` - Instructs the **API** to perform ``JSON`` and ``base64`` encoding/decoding for the property's ``Value`` (for the ``setter``), when the Value is transfered to a remote machine via HTTP request.
+
 Example:
 ```matlab
 classdef mount < LAST_Handle

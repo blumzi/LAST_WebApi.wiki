@@ -38,6 +38,7 @@ We currently define the following addressable entities:
 * _``Mounts``_ - The current (and only) **_LAST_** node will have 12 mounts. We need to tell them to point to targets, track, park, give us the current coordinates.  The current **_LAST_** project defines 4 telescopes per mount.
 * _``Focusers``_ - One per telescope, so 4 per mount.  We need their current position an tell to move to another one
 * _``Cameras``_ - One per telescope, so 4 per mount.  We need to tell them to start/stope exposures, etc.
+* _``Power switches``_ - Ip accessible power switches.  We use them to power on/off our mounts, cameras or focusers.
 
 The **_LAST_** **API** defines:
 
@@ -87,8 +88,21 @@ At each project node there may be one or more mounts.  For example, the **LAST**
 * ``<project-name>``.``<node#>``.{``mount``|``mnt``|``m``}``<mount-id>``[``<mount-side>``]
 
 **_Examples_**:
-* ``LAST.1.controller1``
-* ``MAST.1.ctlr2``
+* ``LAST.1.mount07e``
+* ``MAST.1.m12w``
+
+
+
+### Power switch locations
+
+Each of the **LAST** project mounts has two IP addressable power switches, one per mount side (either '**e**' or '**w**')
+
+**_Canonical_**: 
+* ``<project-name>``.``<node#>``.{``pswitch``|``ps``|``p``}``<pswitch-id>``[``<pswitch-side>``]
+
+**_Examples_**:
+* ``LAST.1.pswitch07e``
+* ``MAST.1.ps12w``
 
 
 ### Equipment location

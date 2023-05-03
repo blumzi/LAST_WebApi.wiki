@@ -91,7 +91,26 @@ At each project node there may be one or more mounts.  For example, the **LAST**
 * ``LAST.1.mount07e``
 * ``MAST.1.m12w``
 
+### Unit locations
 
+A unit is a logical entity that wraps under its wide wings all the intricacies of the per-mount hardware (i.e. the mount controllers, cameras and focusers).  The **LAST** project has one unit per mount, thus 12 units in total.
+
+The unit will supply per-mount services, such as:
+* startup - energizes mount motors (if not already energized), cools-down the cameras (if above set-point) and sets things like readout-mode.
+* shutdown - reverses the startup procedure
+* autofocus - runs the autofocus loop on all the focuser/camera pairs
+
+Guidelines:
+* There will be only one unit entity per mount (even though there are two computers)
+* The unit location string does not have a mount-side
+* On each of the two computers there will be only one unit object that controls local hardware (mount, cameras, focusers) and forwards requests to its peer unit on the seconds computer
+
+**_Canonical_**: 
+* ``<project-name>``.``<node#>``.{``unit``|``u``}``<unit-id>``
+
+**_Examples_**:
+* ``LAST.1.unit07``
+* ``LAST.1.u12``
 
 ### Power switch locations
 

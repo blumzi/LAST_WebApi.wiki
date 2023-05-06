@@ -159,25 +159,59 @@ Each of these equipment items a located via their specific machine.
 
 ## Locator
 
-```mermaid
-classDiagram
-class Locator {
-  <<class>>
-        Location:    string
-        ProjectName: string
-        NodeId:      uint32 
-        MountId:     uint32
-        EquipType:   string
-        EquipId:     uint32
-        EquipPos:    string
-        
-        Project:     obs.api.Project
-        Hostname:    string
-        IpAddress:   string
-        IsRemote:    logical
-}
+
+The [Locator()](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d32ba71d67eaf802f/%2Bobs/%2Bapi/Locator.m#L51) constructor parses a ``'Location'`` string into its components.  It then:
+* Veryfies the ``Location`` is valid.
+* Produces a canonical version of the ``Location`` (which can use shortcuts and aliases for the various name components)
+* Populates the various ``Locator`` fields, so they can be used in a programmatic manner
+* Verifies that the numerical values are within bounds (using ``Project.ScopesPerMount`` and ``Node.Mounts``)
+* Verifies that EquipId and MountSide correspond to the **LAST** project definition (camera and focuser IDs **1** and **2** on the **_East_** side, **3** and **4** on the **_West_** side)
+* Decides based on the ``MountId`` and ``MountSide`` what the ``Hostname`` will be and resoves the respective ``IpAddress``
+* Based on the ``IpAddress`` decides whether a ``Local`` (when ``IpAddress == 127.0.0.1``) or a ``Remote`` (when IpAddress is not the ``localhost`` or the ``ForceRemote`` argument was ``true``) API object will be used to reach this specific ``Location``
+* The last step is to find which driver object will be used o access this ``Location``.  This uses the ``LAST_config/config/Locator.yml`` configuration file.
+
+_Example_:
+```matlab
+>> l = obs.api.Locator('Location', 'LAST.1.mount12w.focuser4')
+
+l = 
+
+  Locator with properties:
+
+      Canonical: "LAST.1.mount12w.focuser4"
+    ProjectName: "LAST"
+         NodeId: 1
+        MountId: 12
+      MountSide: "w"
+      EquipType: Focuser
+        EquipId: 4
+       Quadrant: NW
+        Project: [1×1 obs.api.Project]
+           Node: [1×1 obs.api.Node]
+       Hostname: "last12w"
+      IpAddress: "127.0.0.1"
+       IsRemote: 0
+        IsLocal: 1
+    DriverClass: "inst.CelestronFocuser"
+
+>> l.Project
+
+ans = 
+
+  Project with properties:
+
+               Dialect: LAST
+        ScopesPerMount: 4
+    ConfiguredProjects: [1×4 struct]
+
+>> l.Node
+
+ans = 
+
+  Node with properties:
+
+           Name: "Neot Smadar"
+    ProjectName: "LAST"
+         NodeId: 1
+         Mounts: 12
 ```
-
-The [Locator()](https://github.com/blumzi/LAST_Api/blob/9ff272b8d3a68018ee75908d32ba71d67eaf802f/%2Bobs/%2Bapi/Locator.m#L51) constructor parses a ``'Location'`` string into its components.  If the location is on a remote machine, it also populates the remote machine's ``Hostname`` and ``IpAddress`` and sets ``IsRemote`` to ``true``.
-
-Many **_LAST_** **API** class constructors can get either a ``Location`` or a ``Locator`` parameter.  A ``Location`` is internally transformed into a ``Locator``.

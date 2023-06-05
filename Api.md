@@ -35,6 +35,7 @@ We currently define the following addressable entities:
 * _``Projects``_ - Our addressing scheme covers the currently known projects, i.e. ``LAST``, ``MAST``, ``PAST``, ``WFAST``
 * _``Nodes``_ - Projects such as **_LAST_** will hopefully have more than one _Nodes_ (sites), all over the globe.
 * _``Controllers``_ - Central computers that control the site's operations.  There may be one or more per _Node_.  The current **_LAST_** definition includes one machine (``last0``).  We need to address them for central stuff, such as the roof control, weather stations, etc.
+* _``Units``_ *complete*
 * _``Mounts``_ - The current (and only) **_LAST_** node will have 12 mounts. We need to tell them to point to targets, track, park, give us the current coordinates.  The current **_LAST_** project defines 4 telescopes per mount.
 * _``Focusers``_ - One per telescope, so 4 per mount.  We need their current position an tell to move to another one
 * _``Cameras``_ - One per telescope, so 4 per mount.  We need to tell them to start/stope exposures, etc.

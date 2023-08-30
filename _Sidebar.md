@@ -48,3 +48,10 @@ Developing an API for an existent driver class
 * Testing
   * [Test a Local API](Development#test_local_api)
   * [Test a Remote API](Development#test_remote_api)
+
+Observation Control System (OCS)
+* [Roles and Objects](OCS#roles_and_objects)
+* [Plans](OCS#plans)
+* [Scheduler](OCS#scheduler)
+* [OCS](OCS#ocs)
+* [SuperUnit](OCS#super_unit)

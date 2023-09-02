@@ -53,7 +53,7 @@ It implements the Unit Api (see [Unit Api](unit_api)) logics (same Properties an
 * Gets a list of controlled-units as arguments to the Constructor
 * Opens communication channels to all the controlled-units
 * Implements the Resources Availability Policy.
-* Dispatches Property and Method calls to the controlled-units (preferably in a non-blocking manner)
+* Dispatches Property and Method calls to the controlled-units (preferably in a parallel, non-blocking manner)
 * When asked to get the status of the controlled units it returns a combined status that reflects the super-unit's capability to accept tasks (according to the Resource Availability Policy)
 
 ## The Resource Availability Policy

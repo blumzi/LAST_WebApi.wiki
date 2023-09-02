@@ -25,7 +25,7 @@ The scheduler is a long lived (never ending) process that:
 * Initiates:
   * `ObservingSession.Start` (according to `SafetyMonitor.IsSafe`).  This may occur a few times per night, according to weather fluctuations.
     * `Enclosure.Open`
-    * `SuperUnit.TakeFlats` (at specific sun altitude, if weather permits, otherwise no flats)
+    * `SuperUnit(AllUnits).TakeFlats` (at specific sun altitude, if weather permits, otherwise no flats)
   * `ObservingSession.End` (either due to bad weather or sun-altitude)
     * `ObservingSession.Abort`
     * `Enclosure.Close`

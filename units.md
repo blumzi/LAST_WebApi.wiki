@@ -49,11 +49,11 @@ The currently defined UnitActivities are:
 ```matlab
 methods
   function Obj = Unit()
-    conf = readConfiguration();
-    Mount = Mount();
-    for i = 1:conf.numOTAs
-      Focuser(i) = Focuser(i);
-      Camera(i) = Camera(i);
+    Obj.config = readConfiguration();
+    Obj.Mount = Mount();
+    for i = 1:Obj.config.numOTAs
+      Obj.Focuser(i) = Focuser(i);
+      Obj.Camera(i) = Camera(i);
     end
   end
 end

@@ -21,9 +21,9 @@ NOTES:
 
 ```yml
 Plan:
-  Name: "Arbitrary string"
-  Description: Multi-line description of the plan
-  Owner: "Name Surname <user@some.where>"
+  Name:              "string"                 # [MANDATORY]
+  Description:       "string"                 # [MANDATORY]
+  Owner:             "Name Surname <user@some.where>"
 
 #
 # The 'Constraints' section defines all the parameters to consider when scheduling this plan
@@ -31,23 +31,54 @@ Plan:
 #
 Constraints:
   AirMass:
-    Minimum: decimal           # [OPTIONAL] (default: 1)
-    Maximum: decimal           # [OPTIONAL] (default: 2.5)
-  MinimalMoonDistance: decimal # [OPTIONAL] (default: None)  
-  OTAOrientation: "parallel"   # [MANDATORY] (no-default) can either be "open" or "parallel"
+    Minimum:           decimal                 # [OPTIONAL] (default: 1)
+    Maximum:           decimal                 # [OPTIONAL] (default: 2.5)
+  MinimalMoonDistance: decimal                 # [OPTIONAL] (default: None)  
+  OTAArangement:       ("parallel"|"open")     # [MANDATORY] (no-default)
 
 # The plan must contain at least one target, no upper limit on the amount
 Targets:
   - Target1:
-      Name: "Arbitrary string"
+      Name:            "string"                # [MANDATORY]
+
+      #
+      # Units selection
+      #
+      # If a MandatoryList of units is specified, the plan will be scheduled if-and-only-if
+      #  the specified units are available.
+      # Else (no `Mandatory` list was specified)
+      #  If an OptimalAmount of units (any of them) are available, schedule the plan
+      #  Else, if a MinimalAmount of units (any of them) are available, schedule the plan
+      # Else, don't schedule the plan
+      #
+
+      Units:
+        MandatoryList: [list of units]
+        OptimalAmount: integer                 # The optimal number of required units
+        MinimalAmount: integer                 # [OPTIONAL] The minimal number of required units
+
       Coordinates:
-        RA:  sexagesimal or decimal
-        DEC: sexagesimal or decimal
+        RA:            sexagesimal or decimal  # [MANDATORY]
+        DEC:           sexagesimal or decimal  # [MANDATORY]
+
       Cameras:
-        Use: 1,2,3,4           # [OPTIONAL] Comma separated list of cameras to use (default: all four)
-        CenterOn: [1..4]       # [OPTIONAL] The camera to center on (default: 1, TBD: open or parallel modes)
+        Use:           1,2,3,4                 # [OPTIONAL] Comma separated list of cameras to use (default: all four)
+        CenterOn:      [1..4]                  # [OPTIONAL] The camera to center on (default: 1, TBD: open or parallel modes)
+
       Exposure:
-        Time: decimal          # [OPTIONAL] seconds (default: 20)
-        Number: integer        # [OPTIONAL] Number of exposures needed for this target (default: 20)
-        Cycles: integer        # [OPTIONAL] How many times to return to this target (default: 1, "Inf" for infinity)
+        Time:          decimal                 # [OPTIONAL] seconds (default: 20)
+        Number:        integer                 # [OPTIONAL] Number of exposures needed for this target (default: 20)
+        Cycles:        integer                 # [OPTIONAL] How many times to return to this target (default: 1, "Inf" for infinity)
+
+      When:
+        Start:         datetime                # [OPTIONAL] (default: any-time)
+        Stop:          datetime                # [OPTIONAL] (default: any-time)
+
+      #
+      # If TotalExposure.Minimum is specified it obsoletes Exposure.Number and Exposure.Cycles.  It specifies the minimal accumulated 
+      # exposure time required by this target, Exposure.Time per exposure.
+      #
+      TotalExposure:
+        Minimum:       duration
+        Maximum:       duration
 ```

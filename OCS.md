@@ -32,10 +32,10 @@ The scheduler is a long lived (never ending) process that:
 * Schedules observations.  The Scheduler will periodically (every minute ?!?):
   * Look for `ObservationPlans` (in the `Plans/Submitted` folder) that can be scheduled at this point-in-time:
     * The plan's `Constrains` should be met during the whole run.  Specifically the `AirMass` and the `Horizon` limitations.
-    * TBD: Can we implement a `BestEffort` policy?  The target's AirMass requirements will only be met for a fraction of the total required exposure time (what fraction?  is %50 relevants), should we schedule the target?
+    * TBD: Can we implement a `BestEffort` policy?  The target's AirMass or `Horizon` requirements will only be met for a fraction of the total required exposure time (what fraction?  is %50 relevants), should we schedule the target?
   * For each of the selected candidates, the `Scheduler` will create an `OCS` object and give it:
     * The `ObservationPlan`
-    * The resources that have been allocated (units and telescopes).  An `ObservationPlan` can either ask for specific units and telescopes or just specify the amount and type of resources (e.g. parallel or open mounts) and let the scheduler allocate them according to availability
+    * The resources that have been allocated (units and OTAs).  An `ObservationPlan` can either ask for specific units and telescopes or just specify the amount and type of resources (e.g. parallel or open mounts) and let the scheduler allocate them according to availability
   
 ## The `OCS` (ObservatoryControlSubsystem) object
 * Gets an `ObservationPlan` and a list of controlled-units from the Scheduler

@@ -49,11 +49,22 @@ The scheduler is a long lived (never ending) process that:
 ## The `SuperUnit`
 This MATLAB object performs the actual communications with one or more units.
 
-It implements the Unit Api (see [Unit Api](unit_api)) logics (same Properties and Methods).  It:
+It implements the [Unit Api](units#api) logics (same Properties and Methods).  It:
 * Gets a list of controlled-units as arguments to the Constructor
 * Opens communication channels to all the controlled-units
+* Gets a `Status` from each and every controlled-unit and decides:
+  * Which of the controlled-units is alive/dead
+  * On which of the two computers (East or West) is the mount controller connected.  The `SuperUnit` can prefer to perform mount-related communications with that specific computer.
+  * Which of the configured resources (cameras and focusers) were actually detected
 * Implements the Resources Availability Policy.
 * Dispatches Property and Method calls to the controlled-units (preferably in a parallel, non-blocking manner)
 * When asked to get the status of the controlled units it returns a combined status that reflects the super-unit's capability to accept tasks (according to the Resource Availability Policy)
 
 ## The Resource Availability Policy
+Lots of:
+* Arms waving
+* Wishful thinking
+* Hopes that someone else will do it
+
+Basically a policy for an automatic decision on whether the current `ObservationPlan` step can be performed with the currently available resources.
+

@@ -151,6 +151,7 @@ Properties may have a property-specific ``tag``, namely:
 * ``encode_Value`` - Instructs the **API** to perform ``JSON`` and ``base64`` encoding/decoding for the property's ``Value`` (for the ``setter``), when the Value is transfered to a remote machine via HTTP request.
 
 * ``type`` - Declares the type of the property's value (defaults to `double` if not otherwise declared)
+
 Example:
 ```matlab
 properties (Description = 'api, type=logical)

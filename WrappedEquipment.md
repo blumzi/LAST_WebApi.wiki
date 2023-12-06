@@ -154,7 +154,7 @@ Properties may have a property-specific ``tag``, namely:
 
 Example:
 ```matlab
-properties (Description = 'api, type=logical)
+properties (Description = 'api, type=logical')
   Active
 end
 ```

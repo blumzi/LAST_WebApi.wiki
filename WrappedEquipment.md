@@ -133,10 +133,11 @@ end
   * `logical` <=> `bool`
   * `integer` <=> `int`
   * `string` <=> `str`
+  * **_NOTE_**: If a parameter/output value is not declared, it defaults to `double`.
 
 Example:
 ```matlab
-methods (Description='api, type_DoubleOut=double, type_IntParam=integer, type_StringParam=string, type_LogicalParam=logical)
+methods (Description='api, type_DoubleOut=double, type_IntParam=integer, type_StringParam=string, type_LogicalParam=logical')
    function DoubleOut = myFun(IntParam, DoubleParam, StringParam, LogicalParam)
 ...
    end
@@ -149,7 +150,7 @@ Properties that share the same list of ``tags`` will be declared within the same
 Properties may have a property-specific ``tag``, namely:
 * ``encode_Value`` - Instructs the **API** to perform ``JSON`` and ``base64`` encoding/decoding for the property's ``Value`` (for the ``setter``), when the Value is transfered to a remote machine via HTTP request.
 
-* ``type`` - Declares the type of the property's value.
+* ``type`` - Declares the type of the property's value (defaults to `double` if not otherwise declared)
 Example:
 ```matlab
 properties (Description = 'api, type=logical)

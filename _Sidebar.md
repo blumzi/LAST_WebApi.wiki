@@ -8,6 +8,7 @@ Concepts
 * [Equipment](Api#equipment)
 * [Location](Api#location)
 * [Locator](Api#locator)
+* [Activities](Activities)
 
 Server side
 * [What/Where/When](Server#whereabouts)

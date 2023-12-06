@@ -30,4 +30,35 @@ The `activities` fields:
 * Are declared as `enumeration` in `matlab`
 * Allow bitwise operations (e.g. `or`, `and`, `xor`) in both languages
 * Are transported as integers in `JSON` `status()` responses
-* **_MUST_** use the **SAME** name-to-value convention in both languages.  When the `camera` driver (matlab) reports that the activity `CameraActivities.WarmingUp` (`(1 << 4)`) is active, the `unit` **MUST** understand the very same thing.
+* **_MUST_** use the **SAME** name-to-value convention in both languages.  When the `camera` driver (matlab) reports that the activity `CameraActivities.Exposing` (`(1 << 4)`) is active, the `unit` **MUST** understand the very same thing.
+
+This is the state-of-art as per Dec. 6th 2023:
+```python
+from enum import IntFlag
+
+class UnitActivities(IntFlag):
+    StartingUp = (1 << 0)
+    ShuttingDown = (1 << 1)
+    Slewing = (1 << 2)
+    Autofocusing = (1 << 3)
+    Exposing = (1 << 4)
+    Aborting = (1 << 5)
+
+class MountActivities(IntFlag):
+    StartingUp = (1 << 0)
+    ShuttingDown = (1 << 1)
+    Slewing = (1 << 2)
+    Parking = (1 << 3)
+    Homing = (1 << 4)
+
+class CameraActivities(IntFlag):
+    StartingUp = (1 << 0)
+    ShuttingDown = (1 << 1)
+    CoolingDown = (1 << 2)
+    WarmingUp = (1 << 3)
+    Exposing = (1 << 4)
+
+class FocuserActivities(IntFlag):
+    Moving = (1 << 0)
+    Calibrating = (1 << 1)
+```

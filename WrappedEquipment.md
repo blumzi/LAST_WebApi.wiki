@@ -128,11 +128,34 @@ methods(Description='api, encode_FancyArg, encode_SpecialArg')
 end
 ```
 
+* `type_Parameter=<matlab-type>` - declares the type of the specified Parameter (and/or output) to be `<matlab-type>`.  This type declaration will be propagated to/from **API** calls between the `python` and `matlab` components.  The following types are recognized, propagated and converted.
+  * `double` <=> `float`
+  * `logical` <=> `bool`
+  * `integer` <=> `int`
+  * `string` <=> `str`
+
+Example:
+```matlab
+methods (Description='api, type_DoubleOut=double, type_IntParam=integer, type_StringParam=string, type_LogicalParam=logical)
+   function DoubleOut = myFun(IntParam, DoubleParam, StringParam, LogicalParam)
+...
+   end
+end
+```
+
 ## Property decorations
 Properties that share the same list of ``tags`` will be declared within the same ``properties`` block.
 
 Properties may have a property-specific ``tag``, namely:
 * ``encode_Value`` - Instructs the **API** to perform ``JSON`` and ``base64`` encoding/decoding for the property's ``Value`` (for the ``setter``), when the Value is transfered to a remote machine via HTTP request.
+
+* ``type`` - Declares the type of the property's value.
+Example:
+```matlab
+properties (Description = 'api, type=logical)
+  Active
+end
+```
 
 Example:
 ```matlab

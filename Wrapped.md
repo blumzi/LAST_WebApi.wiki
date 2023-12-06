@@ -57,14 +57,15 @@ end
 ```
 
 ## Reporting
-The objects wrapped by the **API** should report errors via the ``exception`` mechanism.
+The `LAST_Handle` class declares some `report...` functions that are already used in our code.
 
-To incorporate this in the ``LAST_Handle`` code, the following code is suggested:
-```matlab
-function reportError(L,varargin)
-   ...
-   L.report([msg, \n'])
-   
-   throw(MException("OCS:" + class(L), msg));
-```
+These functions have been enhanced to:
+* Use the `Logger` field of the calling object (if such a field already exists)
+* Define a `Logger` field of type `ApiLogger` (if no `Logger` field already exists), and use it.
+
+The following functions are defined:
+* `report` - Produces an `LogLevel.Info` message.  To be used for informative messages.
+* `reportDebug` - Produces `LogLevel.Debug` messages (for debugging)
+* `reportException` - Logs an exception (first parameter) and then retrows it.  This function should be used in `catch` blocks to report and propagate the exception.
+
 

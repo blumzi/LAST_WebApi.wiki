@@ -32,7 +32,7 @@ The `activities` fields:
 * Are transported as integers in `JSON` `status()` responses
 * **_MUST_** use the **SAME** name-to-value convention in both languages.  When the `camera` driver (matlab) reports that the activity `CameraActivities.Exposing` (`(1 << 4)`) is active, the `unit` **MUST** understand the very same thing.
 
-This is the state-of-art as per Dec. 6th 2023:
+This is the state-of-art of the python definitions as per Dec. 6th, 2023:
 ```python
 from enum import IntFlag
 
@@ -61,4 +61,37 @@ class CameraActivities(IntFlag):
 class FocuserActivities(IntFlag):
     Moving = (1 << 0)
     Calibrating = (1 << 1)
+```
+
+Matlab usage.  We use the `CelestronFocuser` code in the example below. 
+
+* The class definition subclasses, in addition to `obs.focuser`, also `obs.api.activities.Activity`.
+```matlab
+
+classdef CelestronFocuser < obs.focuser & obs.api.activities.Activity
+...
+```
+
+* The function `moveRelative` starts the activity
+```matlab
+import obs.api.activities.FocuserActivities
+
+function moveRelative(F, Increment)
+% Make a relative focuser motion
+    F.startActivity(FocuserActivities.Moving);
+    F.Pos = F.Pos + Increment;
+end
+```
+
+* The timer handler will end the activity after the focuser stops moving.
+```matlab
+import obs.api.activities.FocuserActivities
+
+function onTimer()
+...
+    if F.isActive(FocuserActivities.Moving) && focuserIsNotMoving
+       F.endActivity(FocuserActivities.Moving);
+    end
+...
+end
 ```

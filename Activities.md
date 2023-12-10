@@ -95,3 +95,10 @@ function onTimer()
 ...
 end
 ```
+# Reporting activities status
+* **ALL** Matlab drivers will report the current state of their activities via an `Activities` field in their `status()` responses.
+* The field is an integer (actually a bitwise `or` of all their on-going activities)
+* The orchestarting component (`unit` or `superunit`) will use the field to decide whether its sub-components:
+  * Are busy (`Activities != Idle`)
+  * Are ready to accept commands (`Activities == Idle`)
+  * Should be sent an `abort()` command, which hopefully will make them `Idle`

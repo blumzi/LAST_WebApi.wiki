@@ -251,7 +251,7 @@ This is a bunch of guidelines for developing a well-behaved hardware driver to b
   * The object's `Logger` field will be auto-populated and the `reportXXX` methods (inherited from `LAST_Handle`) will use it.
     * `report(msg)` will produce a `LogLevel.Info` message
     * `reportError(msg)` will produce a `LogLevel.Error` message
-    * `reportException(ex, msg)` will produce a `LogLevel.Error` message and throw `ex`
+    * `reportException(ex, msg)` will produce a `LogLevel.Error` message and throw `ex`.  Best used in `catch` blocks to log and propagate the caught exception.
 * The driver will run under a `obs.api.Lipp.loop()` which
   * Receives a request (method or property call with optional parameters)
   * Calls the driver's respective method or property

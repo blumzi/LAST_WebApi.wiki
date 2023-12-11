@@ -266,3 +266,4 @@ This is a bunch of guidelines for developing a well-behaved hardware driver to b
   * Any other information that may identify the detected device
 * Should implement the [Activities](https://github.com/blumzi/LAST_WebApi/wiki/Activities) policies.
 * Settable properties should be specifically [decorated](https://github.com/blumzi/LAST_WebApi/wiki/WrappedEquipment#property-decorations)
+* The `focuser` driver should provide a `moveToOptimalPosition` method.  The value may be saved in the driver's configuration file.  If no such value is know, throw an exception.

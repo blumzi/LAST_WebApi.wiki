@@ -241,3 +241,28 @@ f.Position
 # Examples of working urls:
 
 *  http://127.0.0.1:5000/ocs/api/v1/focuser/1/Limits
+
+# Guidelines
+This is a bunch of guidelines for developing a well-behaved hardware driver to be employed under the `Lipp` wrapper.
+
+Reminders:
+* The driver will run as an obs.api.makeApi object, and as such:
+  * Only the method and properties decorated as `api` will be used
+  * The object's `Logger` field will be auto-populated and the `reportXXX` methods (inherited from `LAST_Handle`) will use it.
+    * `report(msg)` will produce a `LogLevel.Info` message
+    * `reportError(msg)` will produce a `LogLevel.Error` message
+    * `reportException(ex, msg)` will produce a `LogLevel.Error` message and throw `ex`
+* The driver will run under a `obs.api.Lipp.loop()` which
+  * Receives a request (method or property call with optional parameters)
+  * Calls the driver's respective method or property
+  * Bundles the resulting output(s) or exception and sends the response back
+* Only the `mount`, `camera` and `focuser` drivers are used.
+
+Guidelines:
+* A device driver receives a `Locator` object as a constructor parameter.  It should attempt to connect **_ONLY_** to the interface (serial port/SDK unit) defined in the configuration file (derived from the `Locator.EquipmentId` field).  Searching for other serial ports may lead it to lock resources destined to other `EquipmentId`s
+* Device drivers **MUST** implement a `deviceInfo()` method that returns a structure with stuff such as:
+  * The serial port and baud rate used
+  * The maker, model and serial number of the detected device
+  * Any other information that may identify the detected device
+* Should implement the [Activities](https://github.com/blumzi/LAST_WebApi/wiki/Activities) policies.
+* Settable properties should be decorated as `rw` (see [here](Property decorations))

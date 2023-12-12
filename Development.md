@@ -295,7 +295,7 @@ class FocuserDriver < Last_Handle & obs.api.activities.Activity
       %
 
       if isempty(Obj.LastStatusTic) or toc(Obj.LastStatusTic) >= Obj.InterStatusInterval
-        Obj.LatestStatus = getStatus();  % the returned structure should have a Responding logical field
+        Obj.LatestStatus = getStatus();  % the returned structure should have a 'Responding' logical field
         Obj.LastStatusTic = tic;
       end
       ...

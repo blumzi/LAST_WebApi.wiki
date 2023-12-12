@@ -269,3 +269,37 @@ This is a bunch of guidelines for developing a well-behaved hardware driver to b
 * The `focuser` driver should provide an `OptimalPosition` property.
   * The getter reads it from the focuser's config file.  Returns empty if no value exists.
   * The setter saves the value in the focuser's config file.
+* Example for use of an `onTimer` functionality (in this case, for a `focuser` driver)
+```matlab
+import obs.api.activities.FocuserActivities
+
+class FocuserDriver < Last_Handle & obs.api.activities.Activity
+  LastStatusTic = []
+  InterStatusInterval = 5 % seconds
+
+  %
+  % A driver specific structure for this driver's status, in this case may contain
+  %  the focuser's position.  Will be incorporated in Obj.status() responses.
+  %
+  LatestStatus
+
+  function onTimer(Obj)
+      ...
+      if Obj.isActive(FocuserActivities.Moving) && focuserIsNotMoving
+         Obj.endActivity(FocuserActivities.Moving);
+      end
+
+      %
+      % Check if end conditions for any in-progress activities are met and
+      %  use Obj.endActivity accordingly.
+      %
+
+      if isempty(Obj.LastStatusTic) or toc(Obj.LastStatusTic) >= Obj.InterStatusInterval
+        Obj.LatestStatus = getStatus();  % the returned structure should have a Responding logical field
+        Obj.LastStatusTic = tic;
+      end
+      ...
+  end
+
+end
+```

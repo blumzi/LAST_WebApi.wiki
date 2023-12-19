@@ -274,7 +274,7 @@ This is a bunch of guidelines for developing a well-behaved hardware driver to b
 import obs.api.activities.FocuserActivities
 
 class FocuserDriver < Last_Handle & obs.api.activities.Activity
-  LastStatusTic = []
+  LastStatusTic = intmax('uint64')
   InterStatusInterval = 5 % seconds
 
   %
@@ -294,8 +294,8 @@ class FocuserDriver < Last_Handle & obs.api.activities.Activity
       %  use Obj.endActivity accordingly.
       %
 
-      if isempty(Obj.LastStatusTic) or toc(Obj.LastStatusTic) >= Obj.InterStatusInterval
-        Obj.LatestStatus = getStatus();  % the returned structure should have a 'Responding' logical field
+      if Obj.LastStatusTic == intmax('uint64') or toc(Obj.LastStatusTic) >= Obj.InterStatusInterval
+        Obj.LatestStatus = getStatus();
         Obj.LastStatusTic = tic;
       end
       ...
@@ -303,3 +303,7 @@ class FocuserDriver < Last_Handle & obs.api.activities.Activity
 
 end
 ```
+* _**Device probing**_:  The **Lipp** matlab wrapper will periodically attempt to probe the underlying device.  This is an attempt to deal with non-responsive devices, cabling problems, etc.  It will report to the upstream (python) layer, via a dedicated socket, the status of the probe.  The following need to happen:
+  * The matlab device driver **SHOULD** implement a method named ``probe()`` returning a boolean.  The method will attempt to communicate with the actual device (some benign dialogue, send it something, get something back).  This **MUST** be done in a non-blocking (or under timeout) manner.  The returned boolean reflects whether the dialogue succeeded or not.
+  * The upstream (python) layer will have a dedicated thread that will blockingly listen for the ``probe()`` results and update the `AnswersToProbe` field in the device's status (along with the time of the last positive response)
+  * **_Note_**: the existing ``Lipp`` implementation whines if the device's class does not provide a ``probe()`` method.

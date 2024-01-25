@@ -307,3 +307,14 @@ end
   * The matlab device driver **SHOULD** implement a method named ``probe()`` returning a boolean.  The method will attempt to communicate with the actual device (some benign dialogue, send it something, get something back).  This **MUST** be done in a non-blocking (or under timeout) manner.  The returned boolean reflects whether the dialogue succeeded or not.
   * The upstream (python) layer will have a dedicated thread that will blockingly listen for the ``probe()`` results and update the `AnswersToProbe` field in the device's status (along with the time of the last positive response)
   * **_Note_**: the existing ``Lipp`` implementation whines if the device's class does not provide a ``probe()`` method.
+  * _Suggestion_: for a more meningful probing mechanism, I suggest the device driver will return a JSON dictionary, as follows:
+```json
+{
+   "Responds": true # or false
+   "Fault": {
+      "Symptoms": null # [ "list", "of", "symptoms", "one", "per", "line" ]
+      "Recovery": null # or one of "in-progress", "succeeded", "failed"
+      "Action":   null # or one of "restart-driver", "power-cycle" (implies driver restart)
+   }
+}
+```
